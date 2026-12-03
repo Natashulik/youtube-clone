@@ -11,21 +11,20 @@ import { setVideos, setInputText, setNextPageToken } from "../redux/inputSlice";
 import ModalEdit from "./ModalEdit";
 import { fetchVideos } from "../helpers/fetchVideos";
 import { useNavigate } from "react-router-dom";
-import { loadFavorites, saveFavorites } from "../helpers/localStorage";
+import { loadFavorites } from "../helpers/localStorage";
 
 function FavoriteItems() {
   const { favoriteItems, isModalEditOpen } = useSelector(
     (state) => state.favorite
   );
   const pageToken = useSelector((state) => state.input.nextPageToken);
-  const user = useSelector((state) => state.login.email);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   useEffect(() => {
     const savedFavorites = loadFavorites();
     dispatch(setFavorites(savedFavorites));
-  }, []);
+  }, [dispatch]);
   /*
   useEffect(() => {
     saveFavorites(favoriteItems);
@@ -76,11 +75,9 @@ function FavoriteItems() {
     dispatch(setInputText(item.request));
   };
 
-  const filteredFavorites = favoriteItems.filter((item) => item.user === user);
-
   return (
     <div>
-      {filteredFavorites.map((item) => (
+      {favoriteItems.map((item) => (
         <div className="favorite_item" key={item.id}>
           <p className="favorite_item_title">{item.name} </p>
           <div className="favorite_buttons">

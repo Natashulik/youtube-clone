@@ -13,7 +13,6 @@ function Modal() {
   const { favoriteItems, quantityForNewRequest } = useSelector(
     (state) => state.favorite
   );
-  const user = useSelector((state) => state.login.email);
   const dispatch = useDispatch();
 
   const { register, handleSubmit } = useForm();
@@ -30,7 +29,6 @@ function Modal() {
         name: data.name,
         sortType: data.sortType,
         quantity: quantityForNewRequest,
-        user: user,
       };
 
       console.log(newRequest);
