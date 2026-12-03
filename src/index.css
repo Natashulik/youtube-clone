@@ -805,17 +805,18 @@ body {
   --ink: #172033;
   --muted: #748099;
   --line: #e3e9f2;
-  --accent: #e53245;
-  --accent-dark: #c91e35;
-  --blue: #4776e6;
+  --accent: #1390e5;
+  --accent-hover: #2ba3ed;
+  --accent-dark: #0f78be;
+  --blue: #1390e5;
   --shadow: 0 16px 40px rgba(34, 52, 86, 0.08);
 }
 
 body {
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 8% 0%, rgba(71, 118, 230, 0.09), transparent 34rem),
-    radial-gradient(ellipse at 96% 28%, rgba(229, 50, 69, 0.06), transparent 30rem),
+    radial-gradient(ellipse at 8% 0%, rgba(22, 119, 255, 0.09), transparent 34rem),
+    radial-gradient(ellipse at 96% 28%, rgba(22, 119, 255, 0.06), transparent 30rem),
     var(--page-bg);
   font-family: "Roboto", sans-serif;
   line-height: 1.5;
@@ -1203,7 +1204,7 @@ body {
 .button-make:hover {
   border-color: #d7dfed;
   color: var(--accent);
-  background: #fff1f2;
+  background: #e6f4ff;
 }
 
 .modal_container,
@@ -1287,6 +1288,7 @@ body {
 
 .modal_button.save {
   background: var(--accent);
+  color: #fff;
 }
 
 .modal_button.save:hover {

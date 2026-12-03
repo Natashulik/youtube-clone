@@ -6,14 +6,17 @@ import reportWebVitals from './reportWebVitals';
 import { Provider } from 'react-redux';
 import { store } from './redux/store';
 import { BrowserRouter } from 'react-router-dom';
+import { ConfigProvider } from 'antd';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      <Provider store={store}>
-        <App />
-      </Provider>
+      <ConfigProvider theme={{ token: { colorPrimary: '#1390e5' } }}>
+        <Provider store={store}>
+          <App />
+        </Provider>
+      </ConfigProvider>
     </BrowserRouter>
 
   </React.StrictMode>
